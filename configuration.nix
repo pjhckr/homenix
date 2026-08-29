@@ -104,8 +104,24 @@
   networking.firewall = {
     enable = true;
     trustedInterfaces = [ "tailscale0" ];
-    allowedTCPPorts = [ 443 1883 8083 51867 ];
-    allowedUDPPorts = [ config.services.tailscale.port 443 5353 69 ];
+    allowedTCPPorts = [ 
+                        443 
+                        1883 
+                        8083 
+                        51867 # apple homekit - homebridge
+                        6466 # android tv service v2 - homebridge 
+                        6467 # android tv pairing - homebridge
+                      ];
+    allowedTCPPortRanges = [
+                             { from = 51868; to = 51968; } # homebridge standalone accosories
+                           ];
+    allowedUDPPorts = [ 
+                        config.services.tailscale.port 
+                        443 
+                        5353 # mdns - homebridge
+                        69 
+                        9 # wake on lan - homebridge
+                      ];
   };
 
   # ============================================================
